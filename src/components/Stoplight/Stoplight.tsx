@@ -1,29 +1,16 @@
 import {
+  DEFAULT_COLORS,
+  stoplightSizeClasses,
+  StoplightSize,
+} from './stoplight.config'
+import type { LightProps, StoplightProps } from './stoplight.types'
+import {
   StoplightColor,
   useStoplightCycle,
 } from 'hooks/useStoplightCycle'
 
-const DEFAULT_COLORS: Record<StoplightColor, string> = {
-  [StoplightColor.Red]: '#ef4444',
-  [StoplightColor.Yellow]: '#eab308',
-  [StoplightColor.Green]: '#22c55e',
-}
-
-export type StoplightProps = {
-  greenDurationMs?: number
-  yellowDurationMs?: number
-  redDurationMs?: number
-  initialColor?: StoplightColor
-  colors?: Record<StoplightColor, string>
-  className?: string
-}
-
-type LightProps = {
-  color: string
-  on: boolean
-}
-
 export function Stoplight({
+  size = StoplightSize.Md,
   greenDurationMs,
   yellowDurationMs,
   redDurationMs,
@@ -38,36 +25,44 @@ export function Stoplight({
     initialColor,
   })
 
+  const sizeClasses = stoplightSizeClasses[size]
+
   return (
     <div
       role="img"
       aria-label={`Stoplight: ${activeColor} light on`}
-      className={`flex flex-col items-center gap-3 rounded-3xl bg-neutral-900 p-4 shadow-xl ${className}`}
+      className={`flex flex-col items-center bg-neutral-900 shadow-xl ${sizeClasses.root} ${className}`}
     >
       <Light
         color={colors[StoplightColor.Red]}
         on={activeColor === StoplightColor.Red}
+        lightClassName={sizeClasses.light}
+        glow={sizeClasses.glow}
       />
       <Light
         color={colors[StoplightColor.Yellow]}
         on={activeColor === StoplightColor.Yellow}
+        lightClassName={sizeClasses.light}
+        glow={sizeClasses.glow}
       />
       <Light
         color={colors[StoplightColor.Green]}
         on={activeColor === StoplightColor.Green}
+        lightClassName={sizeClasses.light}
+        glow={sizeClasses.glow}
       />
     </div>
   )
 }
 
-function Light({ color, on }: LightProps) {
+function Light({ color, on, lightClassName, glow }: LightProps) {
   return (
     <div
-      className="size-16 rounded-full transition-opacity duration-200"
+      className={`rounded-full transition-opacity duration-200 ${lightClassName}`}
       style={{
         backgroundColor: color,
         opacity: on ? 1 : 0.2,
-        boxShadow: on ? `0 0 24px ${color}` : 'none',
+        boxShadow: on ? `0 0 ${glow} ${color}` : 'none',
       }}
       aria-hidden
     />

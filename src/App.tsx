@@ -1,4 +1,5 @@
 import { Stoplight } from 'components/Stoplight'
+import { StoplightSize } from 'components/Stoplight/stoplight.config'
 
 function App() {
   return (
@@ -12,7 +13,7 @@ function App() {
         </p>
       </header>
       <div className="flex flex-1 items-center justify-center">
-        <Stoplight />
+        <Stoplight size={StoplightSize.Lg}/>
       </div>
     </main>
   )

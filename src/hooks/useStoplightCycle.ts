@@ -27,12 +27,11 @@ export function useStoplightCycle({
 }: UseStoplightCycleOptions = {}) {
   const [activeColor, setActiveColor] = useState(initialColor)
 
-  const durationMs =
-    activeColor === StoplightColor.Green
-      ? greenDurationMs
-      : activeColor === StoplightColor.Yellow
-        ? yellowDurationMs
-        : redDurationMs
+  const durationMs = {
+    [StoplightColor.Green]: greenDurationMs,
+    [StoplightColor.Yellow]: yellowDurationMs,
+    [StoplightColor.Red]: redDurationMs,
+  }[activeColor]
 
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {
